@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>嘉鄉豆腐廠新建工程｜完整視覺動態簡報 v22 手機閱讀版（手機／電腦自適應・輕量快載・完整27幕）｜聚升營造</title>
+<title>嘉鄉豆腐廠新建工程｜完整視覺動態簡報 v24 手機閱讀版（全面鎖定27頁不破版・防誤觸跳頁・完整27幕）｜聚升營造</title>
 <style>
   :root {
     --bg-deep: #050B16;
@@ -2707,6 +2707,252 @@
     .ov-card > div:nth-child(2) { font-size: 21px !important; }
   }
 
+
+  /* ==================== SLIDE 05 MOBILE FIX: #portfolio-split & COMPACT CARDS ==================== */
+  body.mobile-mode .s-body,
+  body.mobile-mode .s-body > *,
+  body.mobile-mode .glass {
+    min-width: 0;
+    max-width: 100%;
+  }
+  body.mobile-mode .glass {
+    overflow: hidden;
+  }
+  body.mobile-mode #portfolio-split,
+  body.mobile-mode #portfolio-split.pf-mode-eng,
+  body.mobile-mode #portfolio-split.pf-mode-grp {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  body.mobile-mode #portfolio-split .pf-panel,
+  body.mobile-mode #portfolio-split.pf-mode-eng .pf-panel,
+  body.mobile-mode #portfolio-split.pf-mode-grp .pf-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 13px 12px !important;
+    gap: 10px !important;
+  }
+  body.mobile-mode #portfolio-split .pf-eng-grid,
+  body.mobile-mode #portfolio-split .pf-grp-grid,
+  body.mobile-mode #portfolio-split.pf-mode-eng .pf-eng-grid,
+  body.mobile-mode #portfolio-split.pf-mode-grp .pf-grp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: auto !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    flex: 0 0 auto !important;
+  }
+  body.mobile-mode #portfolio-split .pf-card,
+  body.mobile-mode #portfolio-split.pf-mode-eng .pf-card,
+  body.mobile-mode #portfolio-split.pf-mode-grp .pf-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 6px !important;
+    gap: 5px !important;
+    border-radius: 9px;
+  }
+  body.mobile-mode #portfolio-split .pf-card .media-frame,
+  body.mobile-mode #portfolio-split.pf-mode-eng .pf-card .media-frame,
+  body.mobile-mode #portfolio-split.pf-mode-grp .pf-card .media-frame {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3 !important;
+  }
+  body.mobile-mode #portfolio-split .pf-card .media-frame img,
+  body.mobile-mode #portfolio-split.pf-mode-eng .pf-card .media-frame img,
+  body.mobile-mode #portfolio-split.pf-mode-grp .pf-card .media-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  body.mobile-mode #portfolio-split .pf-title,
+  body.mobile-mode #portfolio-split.pf-mode-eng .pf-title,
+  body.mobile-mode #portfolio-split.pf-mode-grp .pf-title {
+    font-size: 12.5px !important;
+    line-height: 1.3;
+  }
+  body.mobile-mode #portfolio-split .pf-meta,
+  body.mobile-mode #portfolio-split.pf-mode-eng .pf-meta,
+  body.mobile-mode #portfolio-split.pf-mode-grp .pf-meta {
+    font-size: 10.5px !important;
+    gap: 3px;
+  }
+  /* Scale down 12th summary card inside engineering grid on mobile */
+  body.mobile-mode #portfolio-eng-panel .pf-card:last-child {
+    padding: 10px !important;
+  }
+  body.mobile-mode #portfolio-eng-panel .pf-card:last-child [style*="font-size:20px"] {
+    font-size: 15px !important;
+    margin-top: 6px !important;
+  }
+  body.mobile-mode #portfolio-eng-panel .pf-card:last-child [style*="font-size:12px"] {
+    font-size: 11px !important;
+  }
+  /* Also prevent .media-frame min-height:150px from stretching small 2-col photo cards on Slide 04 / 21 / 23-26 */
+  body.mobile-mode .mob-s4-photos .media-frame,
+  body.mobile-mode .mob-wp-photos .media-frame,
+  body.mobile-mode .mob-grid-2 .media-frame,
+  body.mobile-mode .ff-photo-grid .media-frame {
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+  }
+  /* Overview modal matches mobile-mode even on desktop preview */
+  body.mobile-mode #overview {
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(24px + env(safe-area-inset-bottom, 0px)) 16px;
+  }
+  body.mobile-mode #overview .ov-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+
+  /* ==================== V24 MOBILE FIX: ZERO HORIZONTAL OVERFLOW ON ALL 27 SLIDES (ESP. 12/15/16) ==================== */
+  /* 1. Replace 1fr (= minmax(auto, 1fr)) with minmax(0, 1fr) so wide canvases/SVGs/tables NEVER blow out grid width */
+  body.mobile-mode .g2,
+  body.mobile-mode .g3,
+  body.mobile-mode .g4,
+  body.mobile-mode .t-grid,
+  body.mobile-mode .hp-nodes,
+  body.mobile-mode .s-body [style*="grid-template-columns"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  /* Preserve intentional 2-col and 3-col compact grids with minmax(0, 1fr) */
+  body.mobile-mode .mob-grid-2,
+  body.mobile-mode .mob-keep-2,
+  body.mobile-mode .ff-photo-grid,
+  body.mobile-mode .pf-eng-grid,
+  body.mobile-mode .pf-grp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: auto !important;
+    gap: 10px !important;
+  }
+  body.mobile-mode .mob-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  /* 2. Strict min-width: 0 & max-width: 100% containment on ALL nested flex/grid wrappers inside slides */
+  body.mobile-mode .slide,
+  body.mobile-mode .s-head,
+  body.mobile-mode .s-body,
+  body.mobile-mode .s-body div {
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* Allow intentional inner scroll containers (.tbl-scroll & .canvas-scroll) to scroll their wide child cleanly */
+  body.mobile-mode .tbl-scroll,
+  body.mobile-mode .canvas-scroll {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+  body.mobile-mode .slide {
+    touch-action: pan-y;
+  }
+
+  /* 3. Allow horizontal flex rows (captions, legends, mode buttons) to wrap cleanly instead of expanding slide width */
+  body.mobile-mode .s-body [style*="display:flex"]:not([style*="flex-direction:column"]) {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  /* 4. Disable offscreen blueprint scanner bar on mobile (Slides 12, 15, 16) to stop repaint/width jitter */
+  body.mobile-mode .bp-scan-bar {
+    display: none !important;
+    animation: none !important;
+  }
+
+  /* 5. Strict responsive sizing for Slides 12, 15, 16 diagrams, SVGs, canvases, and tables */
+  body.mobile-mode .slide[data-word="診斷"] .media-frame.contain,
+  body.mobile-mode .slide[data-word="柱模"] .media-frame.contain,
+  body.mobile-mode .slide[data-word="牆面"] .media-frame.contain {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3 !important;
+    flex: 0 0 auto !important;
+  }
+  body.mobile-mode .slide[data-word="診斷"] .media-frame.contain img,
+  body.mobile-mode .slide[data-word="柱模"] .media-frame.contain img,
+  body.mobile-mode .slide[data-word="牆面"] .media-frame.contain img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  body.mobile-mode #ve-anim-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 900 / 500 !important;
+    padding: 6px !important;
+    flex: 0 0 auto !important;
+  }
+  body.mobile-mode #ve-anim-stage svg.ve-anim-svg {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+  }
+  body.mobile-mode #canvas-rc-column,
+  body.mobile-mode #canvas-rc-wall,
+  body.mobile-mode #canvas-radar,
+  body.mobile-mode #canvas-waterproof,
+  body.mobile-mode #canvas-3d-building {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+  }
+  body.mobile-mode .slide[data-word="柱模"] .glass-teal > div:nth-child(2),
+  body.mobile-mode .slide[data-word="牆面"] .glass-teal > div:nth-child(2) {
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  /* Fit rc-mini-table cleanly inside mobile width without forced overflow */
+  body.mobile-mode table.rc-mini-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    table-layout: fixed;
+    font-size: 12px !important;
+    word-break: break-word;
+  }
+  body.mobile-mode table.rc-mini-table th,
+  body.mobile-mode table.rc-mini-table td {
+    padding: 6px 6px !important;
+  }
+  /* Compact mode buttons on mobile so they wrap cleanly */
+  body.mobile-mode .ve-ctrl-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  /* Slide 12/15/16 pill & text safety */
+  body.mobile-mode .pill {
+    white-space: normal;
+    text-align: center;
+  }
+  body.mobile-mode .mob-tb-scene,
+  body.mobile-mode .mob-icon-btn {
+    white-space: nowrap;
+  }
+
 </style>
 </head>
 <body class="is-locked">
@@ -4169,9 +4415,9 @@
               <div class="card-hd" style="margin-bottom:0;">
                 <div class="hd-left"><span class="glow-dot teal"></span>剖面動態比較｜支撐干涉 ➜ 空間釋放</div>
                 <div style="display:flex;gap:6px;">
-                  <button class="ve-ctrl-btn on" onclick="setVeMode('auto', this)">▶ 自動循環</button>
-                  <button class="ve-ctrl-btn" onclick="setVeMode('orig', this)">原設計</button>
-                  <button class="ve-ctrl-btn" onclick="setVeMode('opt', this)">優化後</button>
+                  <button type="button" class="ve-ctrl-btn on" onclick="setVeMode('auto', this)">▶ 自動循環</button>
+                  <button type="button" class="ve-ctrl-btn" onclick="setVeMode('orig', this)">原設計</button>
+                  <button type="button" class="ve-ctrl-btn" onclick="setVeMode('opt', this)">優化後</button>
                 </div>
               </div>
 
@@ -4508,9 +4754,9 @@
                 <div class="card-hd" style="margin-bottom:0;">
                   <div class="hd-left"><span class="glow-dot teal"></span>3D 動態結構剖面引擎｜四層成形與包覆拆解</div>
                   <div style="display:flex;gap:6px;">
-                    <button class="ve-ctrl-btn on" onclick="setRcColMode('rotate', this)">🔄 3D 旋轉</button>
-                    <button class="ve-ctrl-btn" onclick="setRcColMode('explode', this)">💥 分層拆解</button>
-                    <button class="ve-ctrl-btn" onclick="setRcColMode('compare', this)">⚔️ 工法對照</button>
+                    <button type="button" class="ve-ctrl-btn on" onclick="setRcColMode('rotate', this)">🔄 3D 旋轉</button>
+                    <button type="button" class="ve-ctrl-btn" onclick="setRcColMode('explode', this)">💥 分層拆解</button>
+                    <button type="button" class="ve-ctrl-btn" onclick="setRcColMode('compare', this)">⚔️ 工法對照</button>
                   </div>
                 </div>
                 <div style="flex:1;min-height:0;border-radius:12px;overflow:hidden;border:1px solid rgba(45,212,191,0.34);background:radial-gradient(circle at 46% 45%, #0E223C 0%, #061020 100%);position:relative;">
@@ -4627,9 +4873,9 @@
                 <div class="card-hd" style="margin-bottom:0;">
                   <div class="hd-left"><span class="glow-dot teal"></span>3D 動態牆面系統剖面引擎｜三層構造與噴塗示範</div>
                   <div style="display:flex;gap:6px;">
-                    <button class="ve-ctrl-btn on" onclick="setRcWallMode('rotate', this)">🔄 3D 剖面</button>
-                    <button class="ve-ctrl-btn" onclick="setRcWallMode('explode', this)">💥 分層拆解</button>
-                    <button class="ve-ctrl-btn" onclick="setRcWallMode('compare', this)">⚔️ 工法對照</button>
+                    <button type="button" class="ve-ctrl-btn on" onclick="setRcWallMode('rotate', this)">🔄 3D 剖面</button>
+                    <button type="button" class="ve-ctrl-btn" onclick="setRcWallMode('explode', this)">💥 分層拆解</button>
+                    <button type="button" class="ve-ctrl-btn" onclick="setRcWallMode('compare', this)">⚔️ 工法對照</button>
                   </div>
                 </div>
                 <div style="flex:1;min-height:0;border-radius:12px;overflow:hidden;border:1px solid rgba(45,212,191,0.34);background:radial-gradient(circle at 46% 45%, #0E223C 0%, #061020 100%);position:relative;">
@@ -5534,9 +5780,9 @@
           <div class="head-tag" style="gap:8px;">
             <span class="chap-chip">CH.05 服務計畫</span>
             <div style="display:flex;gap:6px;">
-              <button class="ve-ctrl-btn on" onclick="setQcMode('dual', this)">✨ 雙圖並陳</button>
-              <button class="ve-ctrl-btn" onclick="setQcMode('photo', this)">📷 實照大圖</button>
-              <button class="ve-ctrl-btn" onclick="setQcMode('diag', this)">📐 向量圖解</button>
+              <button type="button" class="ve-ctrl-btn on" onclick="setQcMode('dual', this)">✨ 雙圖並陳</button>
+              <button type="button" class="ve-ctrl-btn" onclick="setQcMode('photo', this)">📷 實照大圖</button>
+              <button type="button" class="ve-ctrl-btn" onclick="setQcMode('diag', this)">📐 向量圖解</button>
             </div>
           </div>
         </div>
@@ -5769,8 +6015,8 @@
                 <div class="card-hd" style="margin-bottom:0;">
                   <div class="hd-left"><span class="glow-dot teal"></span>LIVE 管網透視流體＆封閉前試壓即時監測</div>
                   <div style="display:flex;gap:6px;">
-                    <button class="ve-ctrl-btn on" onclick="setPipeMode('flow', this)">💧 管路流向</button>
-                    <button class="ve-ctrl-btn" onclick="setPipeMode('test', this)">🧪 加壓試水</button>
+                    <button type="button" class="ve-ctrl-btn on" onclick="setPipeMode('flow', this)">💧 管路流向</button>
+                    <button type="button" class="ve-ctrl-btn" onclick="setPipeMode('test', this)">🧪 加壓試水</button>
                   </div>
                 </div>
                 <div style="flex:1;min-height:0;border-radius:10px;overflow:hidden;border:1px solid rgba(45,212,191,0.34);background:#061020;" class="canvas-scroll">
@@ -5879,8 +6125,8 @@
                 <div class="card-hd" style="margin-bottom:0;">
                   <div class="hd-left"><span class="glow-dot teal"></span>LIVE 地坪多層剖面＆高壓沖洗洩水物理模擬</div>
                   <div style="display:flex;gap:6px;">
-                    <button class="ve-ctrl-btn on" onclick="setFloorMode('runoff', this)">🌊 洩水沖洗</button>
-                    <button class="ve-ctrl-btn" onclick="setFloorMode('layers', this)">🧱 五層剖面</button>
+                    <button type="button" class="ve-ctrl-btn on" onclick="setFloorMode('runoff', this)">🌊 洩水沖洗</button>
+                    <button type="button" class="ve-ctrl-btn" onclick="setFloorMode('layers', this)">🧱 五層剖面</button>
                   </div>
                 </div>
                 <div style="flex:1;min-height:0;border-radius:10px;overflow:hidden;border:1px solid rgba(45,212,191,0.34);background:#061020;" class="canvas-scroll">
@@ -5989,8 +6235,8 @@
                 <div class="card-hd" style="margin-bottom:0;">
                   <div class="hd-left"><span class="glow-dot teal"></span>LIVE 潔淨室壓差梯度＆浴塵室氣流屏障模擬</div>
                   <div style="display:flex;gap:6px;">
-                    <button class="ve-ctrl-btn on" onclick="setCleanMode('pressure', this)">🌬️ 正壓梯度</button>
-                    <button class="ve-ctrl-btn" onclick="setCleanMode('flow', this)">🔄 單向人流</button>
+                    <button type="button" class="ve-ctrl-btn on" onclick="setCleanMode('pressure', this)">🌬️ 正壓梯度</button>
+                    <button type="button" class="ve-ctrl-btn" onclick="setCleanMode('flow', this)">🔄 單向人流</button>
                   </div>
                 </div>
                 <div style="flex:1;min-height:0;border-radius:10px;overflow:hidden;border:1px solid rgba(45,212,191,0.34);background:#061020;" class="canvas-scroll">
@@ -6598,23 +6844,36 @@ document.addEventListener('keydown', e => {
   }
 });
 
-// Smart Touch Swipe (ignores tables, wide canvases, before/after slider, and vertical scroll)
-let touchX = 0, touchY = 0, touchIgnore = false;
-document.getElementById('viewport').addEventListener('touchstart', e => {
-  if (document.body.classList.contains('is-locked') || e.touches.length > 1) {
+// Touch Swipe: DISABLED in mobile reading mode to prevent accidental page jumps while scrolling/reading
+// (Users navigate cleanly via the fixed bottom ◀ 上一頁 / 目錄 / 下一頁 ▶ bar).
+// In desktop/landscape原比例 touch mode, require a deliberate single-finger fast horizontal flick.
+let touchX = 0, touchY = 0, touchT = 0, touchIgnore = true;
+const vpEl = document.getElementById('viewport');
+vpEl.addEventListener('touchstart', e => {
+  if (isMobileMode() || document.body.classList.contains('is-locked') || e.touches.length !== 1) {
     touchIgnore = true;
     return;
   }
   const t = e.target;
-  touchIgnore = !!(t && t.closest && t.closest('.tbl-scroll, .canvas-scroll, #compare-box, iframe, input, button, a, #lightbox, #overview'));
-  touchX = e.changedTouches[0].screenX;
-  touchY = e.changedTouches[0].screenY;
+  touchIgnore = !!(t && t.closest && t.closest('.tbl-scroll, .canvas-scroll, #compare-box, iframe, input, button, a, #lightbox, #overview, #mobile-topbar, #mobile-bottombar'));
+  touchX = e.changedTouches[0].clientX;
+  touchY = e.changedTouches[0].clientY;
+  touchT = Date.now();
 }, {passive:true});
-document.getElementById('viewport').addEventListener('touchend', e => {
-  if (document.body.classList.contains('is-locked') || touchIgnore) return;
-  const dx = e.changedTouches[0].screenX - touchX;
-  const dy = e.changedTouches[0].screenY - touchY;
-  if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.75) {
+vpEl.addEventListener('touchmove', e => {
+  if (e.touches.length > 1) touchIgnore = true;
+}, {passive:true});
+vpEl.addEventListener('touchcancel', () => { touchIgnore = true; }, {passive:true});
+vpEl.addEventListener('touchend', e => {
+  if (isMobileMode() || document.body.classList.contains('is-locked') || touchIgnore) {
+    touchIgnore = true;
+    return;
+  }
+  const dt = Date.now() - touchT;
+  const dx = e.changedTouches[0].clientX - touchX;
+  const dy = e.changedTouches[0].clientY - touchY;
+  touchIgnore = true;
+  if (dt < 450 && Math.abs(dx) > 105 && Math.abs(dy) < 42 && Math.abs(dx) > Math.abs(dy) * 2.5) {
     dx < 0 ? nextSlide() : prevSlide();
   }
 }, {passive:true});
